@@ -1,0 +1,9 @@
+version: 0
+name: keel-self
+invariant: "Keel's own CLI loads a config and reports a green ladder."
+checks:
+  - name: node present
+    run: node --version
+  - name: echo ok
+    run: echo keel-ok
+behavior: []

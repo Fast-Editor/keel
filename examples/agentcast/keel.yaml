@@ -1,0 +1,25 @@
+version: 0
+name: agentcast
+invariant: "After a session expires (now >= expiresAt, not kept), no read path returns its content."
+
+model:
+  dir: verification
+  build: lake build
+  properties:
+    - name: fixed_safe
+      kind: proved
+      claim: "A read-time expiry guard never serves an expired session, in every state."
+    - name: fixed_refuses_expired
+      kind: proved
+      claim: "An expired session is always refused by the fixed read."
+    - name: expiry_can_leak
+      kind: witness
+      claim: "Regression witness: the pre-fix read served an expired session."
+
+checks:
+  - name: expiry unit tests
+    run: npm test
+  - name: worker typecheck
+    run: npm run typecheck
+
+behavior: []
